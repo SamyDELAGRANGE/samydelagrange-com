@@ -432,10 +432,18 @@ html:not(.js) .calc-controls{display:none}
 .motion .statement.lit .w.on{color:var(--ink)}
 .about>p{color:var(--ink-2);font-size:clamp(18px,1.5vw,21px);max-width:34em}
 .about-actions{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.about-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:center}
+.about-photo{margin:0;border-radius:var(--radius);overflow:hidden;background:var(--ink);aspect-ratio:4/5}
+.about-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.about-grid .statement{font-size:clamp(28px,3.4vw,52px)}
+@media (max-width:900px){.about-grid{grid-template-columns:minmax(0,1fr)}.about-photo{max-width:420px}}
+@media (max-width:600px){.about-photo{aspect-ratio:1/1}.about-photo img{object-position:50% 15%}}
 
 /* ——— Rendez-vous et lettre ——— */
 .dark-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:48px 72px;align-items:end}
 .dark-text{display:flex;flex-direction:column;gap:26px}
+.dark-photo{margin:0;max-width:420px;border-radius:calc(var(--radius) - 6px);overflow:hidden;background:#000}
+.dark-photo img{display:block;width:100%;height:auto}
 .dark-text>p{font-size:clamp(18px,1.5vw,21px);max-width:30em}
 .dark-actions{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
 .letter{display:flex;flex-direction:column;gap:14px;padding:clamp(22px,3vw,36px);border-radius:var(--radius);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
@@ -468,6 +476,9 @@ html:not(.js) .calc-controls{display:none}
 @media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
 .aside{display:flex;flex-direction:column;gap:18px;padding:28px;border-radius:var(--radius);background:var(--mist);font-size:16px}
 .aside h2{font-size:20px;letter-spacing:-.01em}
+.aside-photo{margin:0;display:flex;flex-direction:column;gap:10px}
+.aside-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:calc(var(--radius) - 10px)}
+.aside-photo figcaption{font-size:14px;color:var(--ink-2)}
 .aside ol{display:flex;flex-direction:column;gap:12px;counter-reset:a}
 .aside ol li{counter-increment:a;display:flex;gap:12px;color:var(--ink-2)}
 .aside ol li::before{content:counter(a);flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:1px}
