@@ -94,6 +94,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .header-cta{min-height:46px;padding:0 22px;font-size:16px;white-space:nowrap}
 .cta-short{display:none}
 .nav-toggle{display:none;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid #B8C2CE;background:#fff;font-size:16px;font-weight:500;cursor:pointer}
+@media (min-width:1021px) and (max-width:1180px){.header-row{column-gap:18px}.nav{column-gap:16px;font-size:15px}}
 
 @media (max-width:1020px){
   .header-row{flex-wrap:wrap}
