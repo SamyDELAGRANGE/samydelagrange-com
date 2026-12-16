@@ -285,7 +285,9 @@
       if (!isEmail(email)) { say('Indiquez une adresse e-mail valide.'); $('input[type="email"]', form).focus(); return; }
       if (value(form, 'site_web')) { say('Inscription enregistrée. À bientôt dans votre boîte de réception.'); return; }
       button.disabled = true;
-      hsSubmit('lettre', [['email', email], ['origine_de_la_piste', 'Site internet']], "En m’inscrivant, j’accepte de recevoir la lettre mensuelle de Samy Delagrange par e-mail.", true)
+      /* data-origine="" (page du Cercle) : ne pas écrire la SOURCE, pour ne pas écraser celle d'une fiche déjà connue. */
+      var origine = form.hasAttribute('data-origine') ? form.getAttribute('data-origine') : 'Site internet';
+      hsSubmit('lettre', [['email', email], ['origine_de_la_piste', origine]], "En m’inscrivant, j’accepte de recevoir la lettre mensuelle de Samy Delagrange par e-mail.", true)
         .then(function () { form.reset(); say('Inscription enregistrée. À bientôt dans votre boîte de réception.'); })
         .catch(function () { button.disabled = false; say("L’inscription n’a pas abouti. Écrivez-moi à " + (SD.email || '') + '.'); });
     });
