@@ -78,6 +78,9 @@
 .cercle-points{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 28px;margin:44px 0 0;padding:0;list-style:none}
 .cercle-points li{padding-top:14px;border-top:1px solid rgba(255,255,255,.22);font-size:17px;color:#E9E2D3}
 .cercle-points b{display:block;font-family:Georgia,'Times New Roman',serif;font-size:34px;line-height:1;color:var(--cercle-clair);margin-bottom:6px}
+/* Fenêtres basses (portables) : le champ et le bouton restent visibles sans défiler */
+@media (max-height:760px){.cercle{padding-top:40px}.cercle-kicker{margin-bottom:16px}.cercle h1{font-size:clamp(36px,5vw,56px)}.cercle .cercle-lead{margin:14px 0 24px}}
+@media (max-width:560px) and (max-height:760px){.cercle{padding-top:24px}.cercle .letter h2{font-size:22px}.cercle .letter .cercle-aide{display:none}}
 </style>
 
 <section class="slab cercle">
@@ -88,7 +91,7 @@
 
     <form class="letter" data-form="lettre" novalidate>
       <h2>Un dernier geste&nbsp;: votre adresse.</h2>
-      <p>Celle où vous souhaitez recevoir la lettre.</p>
+      <p class="cercle-aide">Celle où vous souhaitez recevoir la lettre.</p>
       <label for="lettre-email">Votre adresse e-mail</label>
       <div class="letter-row">
         <input id="lettre-email" name="email" type="email" autocomplete="email" placeholder="prenom.nom@exemple.fr" required>
